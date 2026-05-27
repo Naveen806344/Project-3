@@ -1,0 +1,55 @@
+<mvc:View controllerName="com.project2.zproject2.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <form:SimpleForm layout="ResponsiveGridLayout" emptySpanL="3" labelSpanL="2">
+                <Label text="Name (Two-way)"></Label>
+                <Input value="{twoWayModel>/name}"></Input>
+
+                <Label text="Name (Two-way)-Response"></Label>
+                <Input value="{twoWayModel>/name}"></Input>
+            </form:SimpleForm>
+
+            <Panel expand="true" expandable="true" headerText="Binding Technique">
+                <form:SimpleForm >
+                    <Label text="Employee Name" design="Bold"></Label>
+                    <Input value="{empFormModel>/empName}"></Input>
+                    <Label text="Employee ID"></Label>
+                    <Input value="{empFormModel>/empID}" editable="{= ${empFormModel>/empID} === '5000'}"></Input>
+                    <Label text="Employee Location"></Label>
+                    <Input value="{empFormModel>/loc}"></Input>
+                </form:SimpleForm>
+            </Panel>
+            <Table items="{oProductModel>/productDetails}">
+                <columns>
+                    <Column >
+                        <Label text="Product Num"></Label>
+                    </Column>
+                    <Column >
+                        <Label text="Product Qty"></Label>
+                    </Column>
+                    <Column >
+                        <Label text="Product ID"></Label>
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem >
+                        <Text text="{oProductModel>prodNo}"></Text>
+                        <Text text="{oProductModel>prodQty}"></Text>
+                        <Text text="{oProductModel>prodColour}"></Text>
+                    </ColumnListItem>
+                </items>
+            </Table>
+            <Button text="click to go to view 2" press="onPress"></Button>
+            <Button text="click to go to Table practice" press="onPressTable"></Button>
+            <Button text="click to go to Responsive Table practice" press="onPressRespTable"></Button>
+            <Button text="click to go to Binding Practice" press="onPressBinding"></Button>
+            <Button text="click to go to Binding2 Practice" press="onPressBinding2"></Button>
+            <Button text="click to go to F,S,F,F,R with P Practice" press="onPressPractice"></Button>
+            <Button text="Open Fragment Table" press="onOpenFragment" />
+
+        </content>
+    </Page>
+</mvc:View>

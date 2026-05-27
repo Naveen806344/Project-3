@@ -1,0 +1,34 @@
+<mvc:View
+    controllerName="com.project2.zproject2.controller.resptable"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Filter  Sort Demo">
+        <content>
+
+            <!-- Buttons -->
+            <HBox class="sapUiSmallMargin">
+                <Button text="Filter Age > 25" press="onFilter"/>
+                <Button text="Sort by Name" press="onSort"/>
+            </HBox>
+
+            <!-- Table -->
+            <Table id="resptable" items="{/employees}">
+                <columns>
+                    <Column><Text text="Name"/></Column>
+                    <Column><Text text="Age"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{name}"/>
+                            <Text text="{age}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+        </content>
+    </Page>
+</mvc:View>

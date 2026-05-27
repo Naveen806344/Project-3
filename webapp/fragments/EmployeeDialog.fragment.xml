@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+ xmlns="sap.m"
+ xmlns:core="sap.ui.core">
+
+<Dialog
+ title="Employee Info"
+ id="empDialog">
+
+<content>
+
+<VBox class="sapUiMediumMargin">
+
+<Text text="Name: {practice>/selectedEmployee/name}" />
+<Text text="Department: {practice>/selectedEmployee/department}" />
+<Text text="City: {practice>/selectedEmployee/city}" />
+
+</VBox>
+
+</content>
+
+<buttons>
+<Button
+text="Close"
+press="onCloseDialog"/>
+</buttons>
+
+</Dialog>
+
+</core:FragmentDefinition>

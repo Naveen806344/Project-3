@@ -1,0 +1,66 @@
+<mvc:View controllerName="com.project2.zproject2.controller.PracticeMaster"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Practice - Filter Sort Routing Fragment Formatter">
+        <content>
+
+            <VBox class="sapUiSmallMargin">
+
+<SearchField
+    id="searchField"
+    placeholder="Search by employee name"
+    liveChange="onSearch" />
+                <HBox class="sapUiSmallMarginTop">
+                    <Button text="Sort by Name" press="onSortByName" />
+                    <Button text="Clear Filter" press="onClearFilter" class="sapUiTinyMarginBegin" />
+                    <Button text="Open Fragment" press="onOpenDialog" class="sapUiTinyMarginBegin" />
+                </HBox>
+
+                <Table id="empTable" items="{practice>/employees}">
+                    <columns>
+                        <Column>
+                            <Text text="ID" />
+                        </Column>
+                        <Column>
+                            <Text text="Name" />
+                        </Column>
+                        <Column>
+                            <Text text="Department" />
+                        </Column>
+                        <Column>
+                            <Text text="Salary" />
+                        </Column>
+                        <Column>
+                            <Text text="Action" />
+                        </Column>
+                        <Column>
+                            <Text text="Status"/>
+                        </Column>
+
+                        <Column>
+                            <Text text="City"/>
+                        </Column>
+                    </columns>
+
+                    <items>
+                        <ColumnListItem>
+                            <cells>
+                                <Text text="{practice>id}" />
+                                <Text text="{practice>name}" />
+                                <Text text="{practice>department}" />
+                                <Text text="{practice>salary}" />
+                                <Button text="Details" press="onGoWithParam" />
+                                <Text text="{practice>status}" />
+                                <Text text="{practice>city}" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
+    </Page>
+</mvc:View>

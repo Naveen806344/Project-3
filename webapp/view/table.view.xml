@@ -1,0 +1,88 @@
+<mvc:View controllerName="com.project2.zproject2.controller.table"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:table="sap.ui.table"
+    xmlns:core="sap.ui.core"
+    xmlns:rowmodes="sap.ui.table.rowmodes">
+
+    <Page title="Table Practice">
+            <content>
+            
+            <table:Table id="idTable" rows="{/data}" 
+            width="100%"
+            alternateRowColors="true" 
+            columnHeaderHeight="100%"
+            columnHeaderVisible="true"
+            enableBusyIndicator="true"
+            enableCellFilter="true"
+            enableColumnFreeze="true"
+            enableColumnReordering="true"
+            firstVisibleRow="0"
+            fixedColumnCount="1"
+            selectionMode="MultiToggle"
+            selectionBehavior="RowSelector"
+            rowSelectionChange="onRowSelect"
+            enableSelectAll="false"
+            columnResize="onColumnResize"
+            columnMove="onColumnMove"
+            sort="onSort"
+            filter="onFilter"
+            cellClick="onCellClick"
+            showNoData="true"
+            firstVisibleRowChanged="onFirstVisibleRowChanged"
+            busyStateChanged="onBusyStateChanged">
+            
+                <table:rowMode>
+                    <rowmodes:Fixed rowCount="10" />
+                </table:rowMode>
+
+<table:extension>
+    <Toolbar>
+        <Title text="Employee Table" />
+        <ToolbarSpacer />
+        <VBox>
+    <HBox>
+        <Input id="idName" placeholder="Enter Name" width="150px" />
+        <Input id="idAge" placeholder="Enter Age" width="100px" />
+        <Input id="idCity" placeholder="Enter City" width="150px" />
+        <Button text="Add" press="onAdd" />
+        <Button text="Delete" press="onDelete" />
+    </HBox>
+</VBox>
+    </Toolbar>
+</table:extension>
+                <table:columns>
+                    <table:Column filterProperty="name">
+                        <Label text="Name" />
+                        <table:template>
+                            <Text text="{name}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column sortProperty="age">
+                        <Label text="Age" />
+                        <table:template>
+                            <Text text="{age}" />
+                        </table:template>
+                    </table:Column>
+
+                    <table:Column>
+                        <Label text="City" />
+                        <table:template>
+                            <Text text="{city}" />
+                        </table:template>
+                    </table:Column>
+
+                </table:columns>
+<table:footer>
+    <Text text="Employee table footer" />
+</table:footer>
+
+<table:rowSettingsTemplate>
+    <table:RowSettings highlight="{= ${age} > 24 ? 'Warning' : 'Success' }" />
+</table:rowSettingsTemplate>
+            </table:Table>
+            <Button text="Test Popup" press="onTestMessageBox"  />
+        </content>
+    </Page>
+</mvc:View>

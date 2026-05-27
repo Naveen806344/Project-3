@@ -1,0 +1,79 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="projectDialog"
+        title="Project Details"
+        contentWidth="450px"
+        draggable="true"
+        resizable="true">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <HBox justifyContent="End" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Edit Mode" class="sapUiTinyMarginEnd" />
+                    <Switch
+                        state="{viewModel>/projectEditMode}"
+                        customTextOn="ON"
+                        customTextOff="OFF"
+                        change="onToggleProjectEdit" />
+                </HBox>
+
+                <Label text="Project ID" />
+                <Input
+                    value="{projectModel>/projectId}"
+                    editable="{viewModel>/projectEditMode}" />
+
+                <Label text="Name" class="sapUiSmallMarginTop" />
+                <Input
+                    value="{projectModel>/name}"
+                    editable="{viewModel>/projectEditMode}" />
+
+                <Label text="Status" class="sapUiSmallMarginTop" />
+                <Input
+                    value="{projectModel>/status}"
+                    editable="{viewModel>/projectEditMode}" />
+
+                <Label text="Budget" class="sapUiSmallMarginTop" />
+                <Input
+                    value="{projectModel>/budget}"
+                    editable="{viewModel>/projectEditMode}" />
+
+                <Label text="Team Lead" class="sapUiSmallMarginTop" />
+                <Input
+                    value="{projectModel>/team/lead}"
+                    editable="{viewModel>/projectEditMode}" />
+
+                <Label text="Members" class="sapUiSmallMarginTop" />
+                <Input
+                    value="{projectModel>/team/members}"
+                    editable="{viewModel>/projectEditMode}" />
+
+                <Label text="Technologies" class="sapUiSmallMarginTop" />
+                <!-- <Input
+                    value="{= ${projectModel>/technologies}.join(', ') }"
+                    editable="false" />
+ -->
+  <Label text="Technologies" class="sapUiSmallMarginTop" />
+                <Input
+                    value="{projectModel>/technologies}"
+                    editable="{viewModel>/projectEditMode}" />
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                text="Save"
+                type="Emphasized"
+                press="onSaveProjectDialog" />
+        </beginButton>
+
+        <endButton>
+            <Button
+                text="Close"
+                press="onCloseProjectDialog" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,20 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <SelectDialog
+        id="idValueHelpDialog"
+        title="Select Value"
+        items="{vh>/currentValues}"
+        search="onValueHelpSearch"
+        confirm="onValueHelpConfirm"
+        cancel="onValueHelpCancel"
+        liveChange="onValueHelpSearch">
+
+        <StandardListItem
+            title="{vh>text}"
+            description="{vh>key}" />
+            
+    </SelectDialog>
+
+</core:FragmentDefinition>

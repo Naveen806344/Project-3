@@ -1,0 +1,137 @@
+<mvc:View
+    controllerName="com.project2.zproject2.controller.Binding"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page title="UI5 Data Binding Practice">
+
+        <content>
+
+            <!-- PROPERTY BINDING -->
+            <Panel headerText="1. Property Binding" class="sapUiSmallMargin">
+                <content>
+                    <VBox class="sapUiSmallMargin">
+                        <Text text="Employee Name: {emp>/name}" />
+                        <Text text="Employee ID: {emp>/id}" />
+                        <Text text="Age: {emp>/age}" />
+                        <Text text="Email: {emp>/email}" />
+                        <Text text="City: {emp>/address/city}" />
+                        <Text text="Latitude: {emp>/address/coordinates/lat}" />
+                        <Button text="Show Name" press="onShowName" />
+                    </VBox>
+                </content>
+            </Panel>
+
+            <!-- ELEMENT BINDING -->
+            <Panel headerText="2. Element Binding" class="sapUiSmallMargin">
+                <content>
+                    <VBox class="sapUiSmallMargin" binding="{emp>/address}">
+                        <Title text="Address Details" level="H4" />
+                        <Text text="Street: {emp>street}" />
+                        <Text text="City: {emp>city}" />
+                        <Text text="State: {emp>state}" />
+                        <Text text="Country: {emp>country}" />
+                        <Text text="Postal Code: {emp>postalCode}" />
+                    </VBox>
+                </content>
+            </Panel>
+
+            <!-- EXPRESSION BINDING -->
+            <Panel headerText="3. Expression Binding" class="sapUiSmallMargin">
+                <content>
+                    <VBox class="sapUiSmallMargin">
+                        <ObjectStatus
+                            text="{= ${emp>/active} ? 'Employee is Active' : 'Employee is Inactive' }"
+                            state="{= ${emp>/active} ? 'Success' : 'Error' }" />
+
+                        <Text text="{= 'Rating: ' + ${emp>/rating} }" />
+
+                        <Text text="{= ${emp>/phone} ? ${emp>/phone} : 'Phone not available' }" />
+
+                        <Text text="{= ${emp>/age} >= 18 ? 'Adult' : 'Minor' }" />
+
+                        <Button
+                            text="Edit Profile"
+                            enabled="{= ${emp>/active} }" />
+                    </VBox>
+                </content>
+            </Panel>
+
+            <!-- AGGREGATION BINDING : ARRAY OF STRINGS -->
+            <Panel headerText="4. Aggregation Binding - Skills" class="sapUiSmallMargin">
+                <content>
+                    <List items="{emp>/skills}">
+                        <StandardListItem title="{emp>}" />
+                    </List>
+                </content>
+            </Panel>
+
+            <!-- AGGREGATION BINDING : ARRAY OF OBJECTS -->
+            <Panel headerText="5. Aggregation Binding - Projects" class="sapUiSmallMargin">
+                <content>
+                    <Table items="{emp>/projects}">
+                        <columns>
+                            <Column>
+                                <Text text="Project ID" />
+                            </Column>
+                            <Column>
+                                <Text text="Name" />
+                            </Column>
+                            <Column>
+                                <Text text="Status" />
+                            </Column>
+                            <Column>
+                                <Text text="Budget" />
+                            </Column>
+                            <Column>
+                                <Text text="Lead" />
+                            </Column>
+                            <Column>
+                                <Text text="Members" />
+                            </Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{emp>projectId}" />
+                                    <Text text="{emp>name}" />
+                                    <ObjectStatus
+                                        text="{emp>status}"
+                                        state="{= ${emp>status} === 'Completed' ? 'Success' : 'Warning' }" />
+                                    <Text text="{emp>budget}" />
+                                    <Text text="{emp>team/lead}" />
+                                    <Text text="{emp>team/members}" />
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+                </content>
+            </Panel>
+
+            <!-- ELEMENT + AGGREGATION COMBINED -->
+            <Panel headerText="6. Preferences + Widgets" class="sapUiSmallMargin">
+                <content>
+                    <VBox class="sapUiSmallMargin" binding="{emp>/preferences}">
+                        <Text text="Language: {emp>language}" />
+                        <Text text="Theme: {emp>theme}" />
+                        <Text text="{= ${emp>notifications} ? 'Notifications Enabled' : 'Notifications Disabled' }" />
+
+                        <List items="{emp>dashboard/widgets}">
+                            <CustomListItem>
+                                <VBox class="sapUiSmallMargin">
+                                    <Text text="Type: {emp>type}" />
+                                    <Text text="Title: {emp>title}" />
+                                    <Text text="{= ${emp>settings/chartType} ? 'Chart Type: ' + ${emp>settings/chartType} : 'No Chart Type' }" />
+                                    <Text text="{= ${emp>settings/refreshInterval} ? 'Refresh: ' + ${emp>settings/refreshInterval} + ' sec' : 'No Refresh Interval' }" />
+                                </VBox>
+                            </CustomListItem>
+                        </List>
+                    </VBox>
+                </content>
+            </Panel>
+
+        </content>
+    </Page>
+</mvc:View>

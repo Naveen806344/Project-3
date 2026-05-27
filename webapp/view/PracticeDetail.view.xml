@@ -1,0 +1,23 @@
+<mvc:View controllerName="com.project2.zproject2.controller.PracticeDetail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Employee Detail" showNavButton="true" navButtonPress="onBack">
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <Title text="Selected Employee Details" />
+                <Text text="ID: {practice>/selectedEmployee/id}" />
+                <Text text="Name: {practice>/selectedEmployee/name}" />
+                <Text text="Department: {practice>/selectedEmployee/department}" />
+<Text text="{path:'practice>/selectedEmployee/salary', formatter:'.formatter.formatSalary'}" />                <ObjectStatus text="{practice>/selectedEmployee/status}" 
+                state="{path:'practice>/selectedEmployee/status', 
+                formatter:'.formatter.formatStatusState'}" />
+                <Text text="Status: {practice>/selectedEmployee/status}" />
+                <Text text="City: {practice>/selectedEmployee/city}" />
+
+            </VBox>
+        </content>
+    </Page>
+
+</mvc:View>

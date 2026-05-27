@@ -1,0 +1,141 @@
+<mvc:View controllerName="com.project2.zproject2.controller.Binding2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core">
+
+    <Page title="Employee Manager View">
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+
+                <!-- Edit Mode Switch -->
+                <HBox justifyContent="End" alignItems="Center" class="sapUiSmallMarginBottom">
+                    <Label text="Edit Mode" class="sapUiTinyMarginEnd" />
+                    <Switch state="{viewModel>/editMode}" customTextOn="ON" customTextOff="OFF" change="onToggleEdit" />
+                </HBox>
+
+                <!-- Employee Details -->
+                <form:SimpleForm id="employeeForm" editable="{viewModel>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="1" emptySpanL="1" emptySpanM="0" emptySpanS="0" columnsXL="2" columnsL="2" columnsM="1" singleContainerFullSize="false" class="sapUiResponsiveMargin" binding="{emp>/}">
+
+                    <Title text="Employee Details" />
+
+                    <Label text="Full Name" />
+                    <Input value="{emp>name}" editable="{viewModel>/editMode}" />
+
+                    <Label text="Employee ID" />
+                    <Input value="{emp>id}" editable="{viewModel>/editMode}" />
+
+                    <Label text="Age" />
+                    <Input value="{emp>age}" editable="{viewModel>/editMode}" />
+
+                    <Label text="Active" />
+                    <ObjectStatus text="{= ${emp>active} ? 'Active' : 'Inactive'}" state="{= ${emp>active} ? 'Success' : 'Error'}" />
+
+                    <Label text="Email" />
+                    <Input value="{emp>email}" editable="{viewModel>/editMode}" />
+
+                    <Label text="Phone" />
+                    <Input value="{= ${emp>phone} ? ${emp>phone} : 'N/A'}" editable="{viewModel>/editMode}" />
+
+                    <Label text="Rating" />
+                    <Text text="{= ${emp>rating} + ' ⭐⭐⭐⭐⭐'}" />
+
+                    <Label text="Created At" />
+                    <Text text="{emp>createdAt}" />
+
+                    <Label text="Address" />
+                    <Button text="View Address" type="Transparent" icon="sap-icon://map-2" press="onOpenAddressDialog" />
+
+                    <Label text="Skills" />
+                    <VBox>
+                        <HBox wrap="Wrap" items="{emp>/skills}">
+                            <items>
+                                <Button text="{emp>}" class="sapUiTinyMarginEnd sapUiTinyMarginBottom" />
+                            </items>
+                        </HBox>
+                    </VBox>
+                </form:SimpleForm>
+                
+                <!-- Projects Section -->
+                <Panel headerText="Projects" class="sapUiResponsiveMargin sapUiSmallMarginBottom " width="100%">
+
+                    <content>
+                        <Table id="projectsTable" items="{emp>/projects}" inset="false" width="100%">
+
+                            <columns>
+                                <Column width="8rem">
+                                    <Text text="Project ID" />
+                                </Column>
+
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Name" />
+                                </Column>
+
+                                <Column width="9rem">
+                                    <Text text="Status" />
+                                </Column>
+
+                                <Column minScreenWidth="Tablet" demandPopin="true">
+                                    <Text text="Budget" />
+                                </Column>
+
+                                <Column minScreenWidth="Desktop" demandPopin="true">
+                                    <Text text="Team Lead" />
+                                </Column>
+
+                                <Column width="7rem">
+                                    <Text text="Members" />
+                                </Column>
+                            </columns>
+
+                            <items>
+                                <ColumnListItem>
+                                    <cells>
+                                        <Link text="{emp>projectId}" press="onOpenProjectDialog" />
+
+                                        <Text text="{emp>name}" />
+
+                                        <ObjectStatus text="{emp>status}" state="{= ${emp>status} === 'Completed' ? 'Success' : 'Warning'}" />
+
+                                        <Text text="{emp>budget}" />
+                                        <Text text="{emp>team/lead}" />
+                                        <Text text="{emp>team/members}" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </content>
+                </Panel>
+
+
+                <Panel headerText="Preferences" class="sapUiResponsiveMargin sapUiSmallMarginBottom" width="22rem">
+
+                    <content>
+                        <form:SimpleForm editable="{viewModel>/editMode}" layout="ResponsiveGridLayout" labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false" binding="{emp>/preferences}">
+
+                            <Label text="Notifications" />
+                            <HBox alignItems="Center">
+                                <Switch state="{emp>notifications}" enabled="{viewModel>/editMode}" type="AcceptReject" class="sapUiTinyMarginEnd" />
+                                <Text text="{= ${emp>notifications} ? 'Enabled' : 'Disabled'}" />
+                            </HBox>
+
+                            <Label text="Language" />
+                            <Text text="{emp>language}" />
+
+                            <Select change="onThemeChange">
+                                <items>
+                                    <core:Item key="light" text="Light" />
+                                    <core:Item key="dark" text="Dark" />
+                                </items>
+                            </Select>
+
+                        </form:SimpleForm>
+                    </content>
+                </Panel>
+
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,53 @@
+<mvc:View controllerName="com.project2.zproject2.controller.view2"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form">
+
+    <Page title="Value Help Demo" showNavButton="true" navButtonPress="onPress">
+
+        <content>
+
+         <Panel
+    headerText="Employee Details"
+    width="600px"
+    class="sapUiMediumMargin">
+
+    <form:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanL="4"
+        labelSpanM="4"
+        columnsL="1"
+        columnsM="1">
+
+        <Label text="Department"/>
+        <Input
+            id="idDeptInput"
+            width="300px"
+            placeholder="Choose Department"
+            showValueHelp="true"
+            valueHelpRequest="onValueHelpRequest"/>
+
+        <Label text="Skill"/>
+        <Input
+            id="idSkillInput"
+            width="300px"
+            placeholder="Choose Skill"
+            showValueHelp="true"
+            valueHelpRequest="onValueHelpRequest"/>
+
+        <Label text="Country"/>
+        <Input
+            id="idCountryInput"
+            width="300px"
+            placeholder="Choose Country"
+            showValueHelp="true"
+            valueHelpRequest="onValueHelpRequest"/>
+
+    </form:SimpleForm>
+</Panel>
+
+        </content>
+
+    </Page>
+</mvc:View>
